@@ -1,0 +1,241 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Data and ML Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: single narrow column, left-aligned, sections separated by a label rail on wide screens */
+:root {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --fg: #14181f;
+  --muted: #5c6573;
+  --line: #e1e5ea;
+  --accent: #1f5eff;
+  --accent-soft: #e8efff;
+  --good: #1fa971;
+  --font-display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1116; --surface: #151a22; --fg: #e8ecf2; --muted: #98a2b3;
+    --line: #262d38; --accent: #6b94ff; --accent-soft: #1a2538; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --surface: #151a22; --fg: #e8ecf2; --muted: #98a2b3;
+  --line: #262d38; --accent: #6b94ff; --accent-soft: #1a2538; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 880px; margin: 0 auto; }
+
+nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 24px; flex-wrap: wrap; }
+.brand { font-family: var(--font-mono); font-size: 14px; color: var(--fg); }
+nav ul { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; font-size: 14px; }
+nav ul a { color: var(--muted); }
+nav ul a:hover { color: var(--fg); text-decoration: none; }
+
+header.hero { padding-block: 64px 72px; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 13px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); padding: 6px 12px; border-radius: 999px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 6.5vw, 3.9rem); line-height: 1.07; letter-spacing: -0.03em; margin: 28px 0 20px; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--accent); }
+.lede { max-width: 58ch; font-size: 1.125rem; color: var(--muted); margin: 0 0 32px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-block; font-weight: 500; font-size: 15px; padding: 11px 20px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; font-family: inherit; }
+.btn:hover { text-decoration: none; border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+:root[data-theme="dark"] .btn.primary { color: #0e1116; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #0e1116; } }
+
+section { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px 40px; padding-block: 48px; border-top: 1px solid var(--line); }
+section > h2 { font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 6px 0 0; }
+.body { min-width: 0; }
+.body p { margin: 0 0 16px; max-width: 62ch; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 28px 0 0; padding: 0; list-style: none; }
+.facts li { border-left: 2px solid var(--line); padding-left: 14px; font-size: 14px; color: var(--muted); }
+.facts strong { display: block; color: var(--fg); font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+
+.projects { display: grid; gap: 16px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; min-width: 0; }
+.kind { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.project h3 { font-family: var(--font-display); font-size: 1.25rem; margin: 0 0 10px; letter-spacing: -0.01em; }
+.project ul.points { margin: 0 0 16px; padding-left: 20px; color: var(--muted); font-size: 15px; max-width: 62ch; }
+.project ul.points li { margin-bottom: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.tags li { font-family: var(--font-mono); font-size: 12px; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 6px; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 28px 24px; margin-bottom: 8px; }
+.skills h3 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
+.skills p { margin: 0; font-size: 15px; max-width: none; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.timeline li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 4px 20px; }
+.when { font-family: var(--font-mono); font-size: 13px; color: var(--muted); padding-top: 3px; }
+.timeline h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0; }
+.timeline .org { margin: 2px 0 8px; color: var(--muted); font-size: 14px; }
+.timeline ul { margin: 0; padding-left: 20px; font-size: 15px; color: var(--muted); }
+.timeline ul li { display: list-item; margin-bottom: 6px; }
+.timeline p.note { margin: 0; color: var(--muted); font-size: 15px; }
+
+.mail { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.mail code { font-family: var(--font-mono); font-size: 1.05rem; background: var(--surface); border: 1px solid var(--line); padding: 8px 14px; border-radius: 8px; user-select: all; overflow-wrap: anywhere; }
+.social { display: flex; gap: 20px; flex-wrap: wrap; font-weight: 500; }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 40px; font-size: 13px; color: var(--muted); font-family: var(--font-mono); }
+
+@media (max-width: 680px) {
+  section { grid-template-columns: minmax(0, 1fr); padding-block: 36px; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); }
+  header.hero { padding-block: 40px 48px; }
+}
+</style>
+
+<div class="wrap">
+  <nav>
+    <a class="brand" href="#top">your.name</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="top">
+    <span class="status"><span class="dot"></span>Open to entry-level data scientist and ML engineer roles</span>
+    <h1>I find the <em>signal</em> in messy data and turn it into <em>models</em>.</h1>
+    <p class="lede">B.Tech graduate (CSE, AI &amp; ML) with two years of production data work at Accenture, plus hands-on projects in classification, clustering and computer vision.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <div class="body">
+      <p>For two years I worked on live logistics data for global clients, tracing anomalies and transmission errors back to their root cause and restoring data integrity. That work taught me how real data breaks, and why clean, validated data matters before any model is trained.</p>
+      <p>I'm now moving into data science and machine learning engineering, where I can combine that data discipline with the modelling skills from my degree and projects.</p>
+      <ul class="facts">
+        <li><strong>2 years</strong>Enterprise data operations</li>
+        <li><strong>5+ clients</strong>Volvo, UD Trucks, Heineken</li>
+        <li><strong>Hyderabad</strong>India</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience and education</h2>
+    <div class="body">
+      <ol class="timeline">
+        <li>
+          <span class="when">Aug 2024 – Oct 2026</span>
+          <div>
+            <h3>Associate Software Engineer</h3>
+            <p class="org">Accenture · Hyderabad</p>
+            <ul>
+              <li>Monitored and triaged production data flows in Oracle OTM for 5+ global logistics clients (Volvo, UD Trucks, Heineken) as part of a rapid response team, detecting data anomalies and transmission errors.</li>
+              <li>Diagnosed root causes of high-volume data issues and restored data integrity across international workflows.</li>
+              <li>Wrote SQL and PL/SQL queries to validate, reconcile and clean large datasets across Oracle systems.</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="when">2020 – 2024</span>
+          <div>
+            <h3>B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</h3>
+            <p class="org">BVRIT Hyderabad College of Engineering for Women · CGPA 7.65</p>
+            <p class="note">Mentorship programs: Target Upcurve Data Science (2023) and Flipkart GWC 4.0, data structures and algorithms (2023).</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="body projects">
+      <article class="project">
+        <p class="kind">Computer vision · May 2024</p>
+        <h3>Hand Gesture Recognition Game Controller</h3>
+        <ul class="points">
+          <li>Built a real-time CNN classifier for 10+ hand gestures from live webcam input, tested under varying lighting conditions.</li>
+          <li>Linked predictions to keyboard and mouse control (PyAutoGUI) through a PyQt5 desktop interface.</li>
+        </ul>
+        <ul class="tags"><li>TensorFlow</li><li>Keras</li><li>OpenCV</li><li>PyQt5</li></ul>
+      </article>
+      <article class="project">
+        <p class="kind">Clustering · Oct 2023</p>
+        <h3>Distribution Center Placement Optimization</h3>
+        <ul class="points">
+          <li>Applied distance-weighted K-Means clustering to Target retail supply chain data to identify distribution center locations.</li>
+          <li>Built the pipeline from raw CSV data to visualized recommendations in Matplotlib.</li>
+        </ul>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>Geospatial analysis</li><li>Matplotlib</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="body">
+      <div class="skills">
+        <div><h3>Programming</h3><p>Python, SQL, PL/SQL</p></div>
+        <div><h3>Machine learning</h3><p>Supervised and unsupervised learning, classification, regression, clustering (K-Means), computer vision (CNN), feature engineering</p></div>
+        <div><h3>Libraries</h3><p>scikit-learn, XGBoost, TensorFlow, Keras, OpenCV, Pandas, NumPy, Matplotlib</p></div>
+        <div><h3>Data</h3><p>Data cleaning and validation, exploratory data analysis, geospatial analysis</p></div>
+        <div><h3>Tools and databases</h3><p>Git/GitHub, Flask, Gradio, Oracle OTM, MySQL, SQL Server</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="body">
+      <p>I'm looking for an entry-level data scientist or ML engineer role where I can work on real data and keep learning. The quickest way to reach me is email.</p>
+      <div class="mail">
+        <code id="email">your-email@example.com</code>
+        <button class="btn" id="copy" type="button">Copy address</button>
+      </div>
+      <div class="social">
+        <a href="https://github.com/">GitHub</a>
+        <a href="https://www.linkedin.com/">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Your Name. Built by hand, no frameworks.</footer>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy");
+  var code = document.getElementById("email");
+  btn.addEventListener("click", function () {
+    function done() { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy address"; }, 1800); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(code);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected";
+    }
+    try { navigator.clipboard.writeText(code.textContent).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
